@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8f9cff"/></marker>
+  </defs>
+  <rect width="1280" height="620" rx="24" fill="#0b0b1f"/>
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#ffffff">How Kromiqa works</text>
+  <text x="48" y="98" font-size="18" fill="#9aa0d6">Light edits run on the phone. Heavy AI edits go to GPU workers through my own API.</text>
+  <rect x="48" y="140" width="340" height="300" rx="18" fill="#141436" stroke="#3ff2d2" stroke-opacity="0.6"/>
+  <text x="72" y="182" font-size="22" font-weight="700" fill="#3ff2d2">Android app (Flutter)</text>
+  <g font-size="17" fill="#dfe2ff">
+    <text x="72" y="222">• BLoC state management</text>
+    <text x="72" y="254">• On-device detection (ML Kit)</text>
+    <text x="72" y="286">• Editor: filters, blur, perspective</text>
+    <text x="72" y="318">• Arabic / English, full RTL</text>
+    <text x="72" y="350">• Firebase sign-in</text>
+    <text x="72" y="382">• Play Billing + AdMob</text>
+    <text x="72" y="414">• Credits &amp; Premium screens</text>
+  </g>
+  <rect x="470" y="140" width="340" height="300" rx="18" fill="#141436" stroke="#6a8bff" stroke-opacity="0.7"/>
+  <text x="494" y="182" font-size="22" font-weight="700" fill="#8fa6ff">API gateway</text>
+  <text x="494" y="208" font-size="15" fill="#9aa0d6">Cloudflare Worker (JavaScript)</text>
+  <g font-size="17" fill="#dfe2ff">
+    <text x="494" y="248">• Signed requests</text>
+    <text x="494" y="280">• Identity &amp; credits database</text>
+    <text x="494" y="312">• Duplicate-submit protection</text>
+    <text x="494" y="344">• Temporary storage for job images</text>
+    <text x="494" y="376">• Submits jobs, returns results</text>
+  </g>
+  <rect x="892" y="140" width="340" height="300" rx="18" fill="#141436" stroke="#b35cff" stroke-opacity="0.7"/>
+  <text x="916" y="182" font-size="22" font-weight="700" fill="#c79bff">GPU workers</text>
+  <text x="916" y="208" font-size="15" fill="#9aa0d6">Serverless GPUs (RunPod) · Python</text>
+  <g font-size="17" fill="#dfe2ff">
+    <text x="916" y="248">• Object removal (LaMa model)</text>
+    <text x="916" y="280">• Photo restore pipeline</text>
+    <text x="916" y="312">• Queue + GPU admission control</text>
+    <text x="916" y="344">• GPU usage telemetry</text>
+    <text x="916" y="376">• Docker image</text>
+  </g>
+  <line x1="392" y1="290" x2="464" y2="290" stroke="#8f9cff" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="814" y1="290" x2="886" y2="290" stroke="#8f9cff" stroke-width="3" marker-end="url(#ar)"/>
+  <rect x="470" y="490" width="340" height="86" rx="18" fill="#1a1530" stroke="#ffb547" stroke-opacity="0.7"/>
+  <text x="494" y="528" font-size="22" font-weight="700" fill="#ffc46b">KOPS admin console</text>
+  <text x="494" y="556" font-size="16" fill="#dfe2ff">Separate Flutter app for operating the service</text>
+  <line x1="640" y1="486" x2="640" y2="446" stroke="#ffb547" stroke-width="3" marker-end="url(#ar)"/>
+</svg>
