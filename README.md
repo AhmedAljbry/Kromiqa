@@ -1,29 +1,49 @@
-# Kromiqa — AI Photo Editor
+<p align="center">
+  <img src="assets/cover.svg" alt="Kromiqa - AI photo editor for Android" width="100%">
+</p>
 
-A bilingual (Arabic/English) Android photo editor built with **Flutter**, with its own AI backend on serverless GPUs.
+# Kromiqa
 
-**⬇ [Download the latest Android APK](https://github.com/AhmedAljbry/Kromiqa/releases/latest)** — current build: QA test 1.0.28 (Google Play release in preparation).
+An Android photo editor with AI tools, in Arabic and English. I built the Flutter app, the AI backend that runs on serverless GPUs, and a separate admin console ([KOPS](https://github.com/AhmedAljbry/KOPS)) to run the service.
+
+**Status:** QA test build 1.0.28. A Google Play release is being prepared.
+
+[**Download the latest APK**](https://github.com/AhmedAljbry/Kromiqa/releases/latest)
 
 ## What it does
-- **Object removal:** paint over anything and it disappears (LaMa inpainting).
-- **Smart background blur:** detects the subject on-device and blurs the rest.
-- **Subject cut-out:** copy a person or object and paste it elsewhere.
-- **Filters and perspective tools.**
-- Arabic and English, with full RTL support.
 
-## How it's built
-| Part | Stack |
-| :--- | :--- |
-| Mobile app | Flutter, BLoC, go_router, ML Kit (on-device segmentation), Firebase (Auth, Firestore, Remote Config, Crashlytics, FCM), Google Play Billing, AdMob |
-| AI backend | Python FastAPI running the LaMa model on RunPod serverless GPUs; handles 60-megapixel images without downscaling |
-| Gateway | Cloudflare Workers with HMAC auth, rate limiting, D1 and R2 storage |
-| Operations | Separate Flutter admin console with MFA for GPU queues, users, subscriptions, and revenue |
+| Tool | What it does |
+|---|---|
+| **Magic Eraser** | Paint over an object and it disappears. Runs the LaMa inpainting model on a GPU worker. |
+| **Depth / Focus Blur** | Blurs the background behind the subject. Subject detection runs on the phone. |
+| **Cut-out & Paste** | Cuts the subject out cleanly and places it on another background. |
+| **Pro Filters** | Ready-made looks (portraits, golden hour, night, noir…) plus your own saved filters. |
+| **Perspective Studio** | Straightens and fixes the perspective of a photo. |
+| **Extract Text** | Reads text from a photo so you can copy it. |
+| **Restore** | Cleans scratches from old photos. |
+| **Credits & Premium** | Free credits each period, with Premium through Google Play. |
 
-Source code is private. A live demo or code walkthrough is available on request.
+## How it works
 
-## Install
+<p align="center">
+  <img src="assets/architecture.svg" alt="Kromiqa architecture" width="100%">
+</p>
+
+- **App:** Flutter, BLoC, ML Kit, Firebase (Auth, Messaging, Remote Config, Crashlytics, App Check), Google Play Billing, AdMob. Full RTL support.
+- **API gateway:** a Cloudflare Worker that checks signed requests, keeps identity and credits in a database, stops duplicate submissions, and holds job images in temporary storage.
+- **GPU workers:** Python on RunPod serverless GPUs, packaged with Docker. Includes a job queue, GPU admission control and usage telemetry.
+- **Operations:** the [KOPS](https://github.com/AhmedAljbry/KOPS) admin app (users, credits, revenue, alerts, audit trail).
+
+## About the code
+
+This repository is a showcase. The source code is private because the app is a commercial product. I'm happy to give a live demo or walk through the code in an interview.
+
+## Install the test build
+
 1. Download the APK from [Releases](https://github.com/AhmedAljbry/Kromiqa/releases/latest).
-2. Open it on your Android phone and allow "Install unknown apps" if asked.
+2. Allow installing apps from your browser or file manager.
+3. Open the APK and install.
 
 ---
-Built by **Ahmed Algabri** · [LinkedIn](https://www.linkedin.com/in/ahmed-algabri/) · [GitHub](https://github.com/AhmedAljbry) · [Portfolio](https://www.ahmedalgabri.com/)
+
+Built by **Ahmed Algabri** · [LinkedIn](https://www.linkedin.com/in/ahmed-algabri) · [GitHub](https://github.com/AhmedAljbry)
